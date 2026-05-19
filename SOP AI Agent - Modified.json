@@ -1,0 +1,561 @@
+{
+  "name": "SOP AI Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -320,
+        192
+      ],
+      "id": "eee907a3-f5b5-4160-9c18-59651818d4b1",
+      "name": "Telegram Trigger",
+      "webhookId": "c243266e-a4c2-4d2f-9a34-67795b7ecb37",
+      "credentials": {
+        "telegramApi": {
+          "id": "0aorFMgrfo4fVgsO",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        464,
+        304
+      ],
+      "id": "e337a9e1-e39b-408c-8676-efe53418894b",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "3HgyBBx13EAvbDpx",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $node['Telegram Trigger'].json.message.chat.id }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        768,
+        96
+      ],
+      "id": "2215d8df-3ade-449f-9da0-99f3061d4848",
+      "name": "Kirim Jawaban",
+      "webhookId": "e823cee0-7bbc-48a9-976a-37d65909544a",
+      "credentials": {
+        "telegramApi": {
+          "id": "0aorFMgrfo4fVgsO",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.text.toLowerCase() }}",
+                    "rightValue": "cuti",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "69356571-2233-4cd1-8836-d1c637d44a6b"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "1298c92d-c6d5-476d-a91e-6d81da037367",
+                    "leftValue": "={{ $json.message.text.toLowerCase() }}",
+                    "rightValue": "lembur",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "73c236e1-53c2-48d3-bba4-c4cc9ec4fda5",
+                    "leftValue": "={{ $json.message.text.toLowerCase() }}",
+                    "rightValue": "reimbursement",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "d9466083-00b0-4f0b-a19b-fd5d1b207edd",
+                    "leftValue": "={{ $json.message.text.toLowerCase() }}",
+                    "rightValue": "asuransi",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "e23eaafb-a1d5-40d6-9810-e7ba23391383",
+                    "leftValue": "={{ $json.message.text.toLowerCase() }}",
+                    "rightValue": "alat kerja",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "8282f198-11e7-4760-8aed-8057f62bc15a",
+                    "leftValue": "={{ $json.message.text.toLowerCase() }}",
+                    "rightValue": "pelatihan",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "dd0917f0-126b-4e6e-917d-f4c3d520380b",
+                    "leftValue": "",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -128,
+        112
+      ],
+      "id": "5d6eb423-c90c-44be-98e5-4d760db08056",
+      "name": "Switch - Filter Keyword"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $node['Telegram Trigger'].json.message.chat.id }}",
+        "text": "=❌ *Maaf, pertanyaan Anda tidak dikenali.*\n\nSaya adalah SOP AI Agent. Saya bisa menjawab pertanyaan seputar:\n\n• *cuti* - Prosedur pengajuan cuti tahunan\n• *lembur* - Aturan lembur perusahaan\n• *reimbursement* - Prosedur reimbursement biaya\n• *asuransi* - Syarat klaim asuransi kesehatan\n• *alat kerja* - Prosedur permintaan alat kerja\n• *pelatihan* - Prosedur pelatihan\n\nSilakan ketik kata kunci di atas kapan saja.",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        288
+      ],
+      "id": "be6fcbf9-68ca-4a3e-b8d7-e719f55de22a",
+      "name": "Pesan Bantuan",
+      "webhookId": "396151cf-5c8c-4e01-863c-ee839b5954fb",
+      "credentials": {
+        "telegramApi": {
+          "id": "0aorFMgrfo4fVgsO",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZxtqyXsSuyXCfriebNXUd_iee5evDGyTC8yPuzGMMyA",
+          "mode": "list",
+          "cachedResultName": "Copy - Data Pertanyaan untuk Karyawan",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZxtqyXsSuyXCfriebNXUd_iee5evDGyTC8yPuzGMMyA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZxtqyXsSuyXCfriebNXUd_iee5evDGyTC8yPuzGMMyA/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        96,
+        96
+      ],
+      "id": "b5c0c64e-3d1e-40bc-8db7-f032e9efc68c",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleApi": {
+          "id": "3Yk8Dxj5YS88NTPL",
+          "name": "Google Drive account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all();\nlet context = \"Berikut adalah data SOP perusahaan:\\n\\n\";\n\nfor (const row of rows) {\n  const item = row.json;\n  context += `- Kata kunci: ${item.Kunci}\\n`;\n  context += `  Pertanyaan: ${item.Pertanyaan}\\n`;\n  context += `  Jawaban: ${item.Jawaban}\\n\\n`;\n}\n\nreturn {\n  json: {\n    context: context\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        288,
+        96
+      ],
+      "id": "f6b2d9d5-0585-441b-97d0-5f0595c8e7b9",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZxtqyXsSuyXCfriebNXUd_iee5evDGyTC8yPuzGMMyA",
+          "mode": "list",
+          "cachedResultName": "Copy - Data Pertanyaan untuk Karyawan",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZxtqyXsSuyXCfriebNXUd_iee5evDGyTC8yPuzGMMyA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2011828311,
+          "mode": "list",
+          "cachedResultName": "Log_Pertanyaan",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZxtqyXsSuyXCfriebNXUd_iee5evDGyTC8yPuzGMMyA/edit#gid=2011828311"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp": "={{ new Date().toISOString() }}",
+            "User_ID": "={{ $node['Telegram Trigger'].json.message.chat.id }}",
+            "Jawaban": "={{ $json.result.text }}",
+            "Pertanyaan": "={{ $node['Telegram Trigger'].json.message.text }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "User_ID",
+              "displayName": "User_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Pertanyaan",
+              "displayName": "Pertanyaan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Jawaban",
+              "displayName": "Jawaban",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        976,
+        96
+      ],
+      "id": "c5e9eca3-e76c-4a31-a201-ee6349126dc1",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleApi": {
+          "id": "3Yk8Dxj5YS88NTPL",
+          "name": "Google Drive account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $node['Code in JavaScript'].json.context }}\n\nPertanyaan pengguna: {{ $node['Telegram Trigger'].json.message.text }}\n\nInstruksi:\n1. Jawab berdasarkan data SOP di atas.\n2. Gunakan bahasa Indonesia yang sopan dan jelas.\n3. Jika pertanyaan tidak ada dalam data, jawab: \"Maaf, informasi tersebut tidak tersedia di SOP perusahaan. Silakan hubungi HRD langsung.\"\n4. Jangan tambahkan informasi yang tidak ada di data SOP.",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=Anda adalah SOP AI Agent. Jawab pertanyaan karyawan berdasarkan data SOP yang diberikan. Gunakan bahasa Indonesia yang sopan dan jelas."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        464,
+        96
+      ],
+      "id": "4b218325-dec1-4ac9-ad75-f2b4bbec4739",
+      "name": "Jantung Workflow"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Switch - Filter Keyword",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Jantung Workflow",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Filter Keyword": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pesan Bantuan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Jantung Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kirim Jawaban": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jantung Workflow": {
+      "main": [
+        [
+          {
+            "node": "Kirim Jawaban",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "0f8558fa-b685-437e-89ba-9c85555397ba",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3fb25e49d725d67953ce7e4b51d74d4f148da0e6fa9f7e30ceede561d4fe4802"
+  },
+  "id": "zU9b884gyLO8P2UN",
+  "tags": []
+}
